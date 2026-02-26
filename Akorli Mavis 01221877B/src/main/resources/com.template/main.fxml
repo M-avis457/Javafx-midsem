@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #F4F7FB;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.template.MainController">
+
+    <!-- TOP: Header -->
+    <top>
+        <Label style="-fx-font-size: 24px; -fx-padding: 20; -fx-font-weight: bold;  -fx-text-fill: #1E3A8A"  BorderPane.alignment="CENTER"  text="Student Management System"  />
+    </top>
+
+    <!-- BOTTOM: Buttons -->
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <Button fx:id="addStudentButton" onAction="#handleAddStudent" text="Add Student"  style="-fx-background-color: #2563EB; -fx-text-fill: #FFFFFF;"/>
+            <Button fx:id="editStudentButton" onAction="#handleEditStudent" text="Edit Student" style="-fx-background-color: #2563EB; -fx-text-fill: #FFFFFF;" />
+            <Button fx:id="deleteStudentButton" onAction="#handleDeleteStudent" text="Delete Student" style="-fx-background-color: #DC2626; -fx-text-fill: #FFFFFF;" />
+            <Button fx:id="clearButton" mnemonicParsing="false" onAction="#handleClearForm" text="Clear" style="-fx-background-color: #93C5FD; -fx-text-fill: #1E3A8A;" />
+        </HBox>
+    </bottom>
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+
+            <!-- ==== com.template.Student Form ==== -->
+            <GridPane hgap="15" vgap="12">
+                <Label text="Student ID:"  style="-fx-text-fill: #374151;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="studentIdField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="0" />
+
+                <Label text="Full Name:" style="-fx-text-fill: #374151;" GridPane.rowIndex="1" />
+                <TextField fx:id="fullNameField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="1" />
+
+                <Label text="Programme:" style="-fx-text-fill: #374151;"  GridPane.rowIndex="2" />
+                <TextField fx:id="programmeField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="2" />
+
+                <Label text="Level:" style="-fx-text-fill: #374151;" GridPane.rowIndex="3" />
+                <TextField fx:id="levelField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="3" />
+
+                <Label text="GPA:" style="-fx-text-fill: #374151;" GridPane.rowIndex="4" />
+                <TextField fx:id="gpaField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="4" />
+
+                <Label text="Email:" style="-fx-text-fill: #374151;" GridPane.rowIndex="5" />
+                <TextField fx:id="emailField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="5" />
+
+                <Label text="Phone:" style="-fx-text-fill: #374151;" GridPane.rowIndex="6" />
+                <TextField fx:id="phoneField" GridPane.columnIndex="1" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 5;" GridPane.rowIndex="6" />
+                <columnConstraints>
+                    <ColumnConstraints />
+                    <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <HBox prefHeight="24.0" prefWidth="562.0" spacing="10.0">
+            <children>
+               <ComboBox fx:id="programmeFilter" onAction="#handleProgrammeFilter" prefWidth="150.0"  promptText="Filter by program" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1;" />
+                <Button onAction="#handleSortByGpa" text="Sort by GPA" style="-fx-background-color: #93C5FD; -fx-text-fill: #1E3A8A;" />
+                <Button onAction="#handleSortByName" text="Sort by Name" style="-fx-background-color: #93C5FD; -fx-text-fill: #1E3A8A;" />
+                <Button fx:id="reportsButton" onAction="#openReportsWindow" text="Reports" style="-fx-background-color: #93C5FD; -fx-text-fill: #1E3A8A;"/>
+            </children></HBox>
+            
+
+            <!-- ==== com.template.Student Table ==== -->
+            <TableView fx:id="studentTable" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="Student ID" />
+                    <TableColumn fx:id="nameColumn" text="Full Name" />
+                    <TableColumn fx:id="programmeColumn" text="Programme" />
+                    <TableColumn fx:id="levelColumn" text="Level" />
+                    <TableColumn fx:id="gpaColumn" text="GPA" />
+                    <TableColumn fx:id="emailColumn" text="Email" />
+                    <TableColumn fx:id="phoneColumn" text="Phone" />
+                </columns>
+                <style>
+                    -fx-table-header-background: #E0E7FF;
+                    -fx-text-fill: #1E3A8A;
+                </style>
+            </TableView>
+
+
+        </VBox>
+    </center>
+
+
+</BorderPane>
